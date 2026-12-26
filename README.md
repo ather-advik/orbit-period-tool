@@ -13,6 +13,4 @@ print(f"{speed_m_s:.1f} m/s, {period_s / 60:.2f} min")
 
 Run `python -m unittest -v test_project.py` from the repository root. Tests include a low Earth orbit reference, scaling checks, and invalid input cases.
 
-The model assumes a point-mass central body and a circular orbit. It omits oblateness, atmospheric drag, third-body effects, and uncertainty. Radius is measured from the body's centre, not altitude above its surface.
-
-AI assistance contributed to parts of the implementation and documentation. Validate constants, units, and model suitability before using the estimate in an engineering decision. See [LICENSE](LICENSE).
+The model assumes a point-mass central body and a circular orbit. It omits oblateness, atmospheric drag, third-body effects, and uncertainty. Radius is measured from the body's centre, not altitude above its surface. Validate constants, units, and model suitability before using the estimate in an engineering decision. See [LICENSE](LICENSE).
