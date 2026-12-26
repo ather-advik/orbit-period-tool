@@ -1,11 +1,18 @@
 # orbit-period-tool
 
-Experimental software: Compute ideal circular-orbit speed and period from standard gravitational parameter and radius.
+Calculate ideal circular orbital speed and period from a gravitational parameter and orbital radius. Both inputs and outputs use SI units: μ in m³/s², radius in metres, speed in m/s, and period in seconds.
 
-## Requirements and reproduction
+## Example
 
-Python 3.11 or newer; standard library only. From this directory run `python -m unittest -v`. No physical hardware or observational data are involved.
+```python
+from orbit import orbital_state
 
-## Scope and limits
+speed_m_s, period_s = orbital_state(3.986004418e14, 6.771e6)
+print(f"{speed_m_s:.1f} m/s, {period_s / 60:.2f} min")
+```
 
-This package implements the stated idealized calculation only. Review units and assumptions before engineering use. AI assistance was used in drafting; student review is required.
+Run `python -m unittest -v test_project.py` from the repository root. Tests include a low Earth orbit reference, scaling checks, and invalid input cases.
+
+The model assumes a point-mass central body and a circular orbit. It omits oblateness, atmospheric drag, third-body effects, and uncertainty. Radius is measured from the body's centre, not altitude above its surface.
+
+AI assistance contributed to parts of the implementation and documentation. Validate constants, units, and model suitability before using the estimate in an engineering decision. See [LICENSE](LICENSE).
